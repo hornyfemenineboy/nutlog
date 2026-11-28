@@ -1,8 +1,9 @@
-import { db } from '@/lib/db';
+import { getDb } from '@/lib/db';
 import type { Snapshot } from '@/lib/types';
 import { validateSnapshot } from '@/lib/validation';
 
 export async function buildSnapshotFromLocal(): Promise<Snapshot> {
+  const db = getDb();
   const sessions = await db.sessions.toArray();
   const edges = await db.edges.toArray();
   const streaks = await db.streaks.toArray();
@@ -47,7 +48,7 @@ export async function buildSnapshotFromLocal(): Promise<Snapshot> {
     consumption,
     journal,
     tags,
-    media: mediaSnapshot as any,
+    media: mediaSnapshot as unknown as Snapshot['media'],
     links,
     moodLogs,
   };
@@ -62,6 +63,7 @@ export async function publishSnapshot(): Promise<{
   recordsAdded: number;
 }> {
   const snapshot = await buildSnapshotFromLocal();
+  const db = getDb();
   const media = await db.media.toArray();
   const unpublished = media.filter((m) => !m.published && m.blob);
 
@@ -70,7 +72,7 @@ export async function publishSnapshot(): Promise<{
     bytes: m.bytes,
   }));
 
-  const bytesToCopy = filesToCopy.reduce((sum, f) => sum + f.bytes, 0);
+  const bytesToCopy = filesToCopy.reduce((sum: number, f: { bytes: number }) => sum + f.bytes, 0);
   const recordsAdded = snapshot.sessions.length + snapshot.media.length + snapshot.links.length;
 
   return { snapshot, filesToCopy, bytesToCopy, recordsAdded };

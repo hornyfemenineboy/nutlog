@@ -68,7 +68,7 @@ async function localDelete(tableName: string, id: string): Promise<void> {
 async function localWhere(tableName: string, index: string, value: string | number): Promise<any[]> {
   if (isServer) return [];
   const db = getDb();
-  return db.table(tableName)[index](value).toArray();
+  return (db.table(tableName) as any)[index](value).toArray();
 }
 
 export const repo = {
