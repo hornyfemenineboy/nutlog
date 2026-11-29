@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { href: '/links', label: LEXICON.nav.links },
   { href: '/wrapped', label: LEXICON.nav.wrapped },
   { href: '/stats', label: LEXICON.nav.stats },
+  { href: '/dashboard', label: LEXICON.nav.dashboard },
   { href: '/settings', label: LEXICON.nav.settings },
 ];
 

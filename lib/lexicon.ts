@@ -13,6 +13,7 @@ export const LEXICON = {
     links: 'links',
     wrapped: 'wrapped',
     stats: 'stats',
+    dashboard: 'dashboard',
     settings: 'settings',
   },
 
