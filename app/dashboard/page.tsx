@@ -418,7 +418,6 @@ export default function DashboardPage() {
   async function publishSnapshot() {
     if (!publishDiff) return;
     
-    // 1. Write snapshot.json via File System Access API or download
     const data = {
       version: 3,
       generatedAt: Date.now(),
@@ -440,48 +439,59 @@ export default function DashboardPage() {
       moodLogs: [],
     };
     
-    // 2. Try File System Access API first
+    // Try File System Access API first (write directly to your local repo)
     let fsHandle: FileSystemDirectoryHandle | null = null;
     try {
       // @ts-ignore - File System Access API
-      fsHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      fsHandle = await window.showDirectoryPicker({ 
+        mode: 'readwrite',
+        startIn: 'documents' 
+      });
     } catch {
       // User cancelled or API not available
     }
     
     if (fsHandle) {
-      // Write snapshot.json
-      const dataHandle = await fsHandle.getFileHandle('data/snapshot.json', { create: true });
-      const writable = await dataHandle.createWritable();
-      await writable.write(JSON.stringify(data, null, 2));
-      await writable.close();
-      
-      // Write media files
-      const mediaHandle = await fsHandle.getDirectoryHandle('media', { create: true });
-      for (const m of mediaItems) {
-        if (!m.blob) continue;
-        const ext = m.kind === 'clip' ? '.mp4' : '.jpg';
-        const fileHandle = await mediaHandle.getFileHandle(`${m.id}${ext}`, { create: true });
-        const writable = await fileHandle.createWritable();
-        await writable.write(m.blob);
+      try {
+        // Write snapshot.json to data/
+        const dataHandle = await fsHandle.getFileHandle('data/snapshot.json', { create: true });
+        const writable = await dataHandle.createWritable();
+        await writable.write(JSON.stringify(data, null, 2));
         await writable.close();
         
-        // Write thumbnail
-        if (m.thumbBlob) {
-          const thumbHandle = await mediaHandle.getFileHandle(`${m.id}-thumb.jpg`, { create: true });
-          const thumbWritable = await thumbHandle.createWritable();
-          await thumbWritable.write(m.thumbBlob);
-          await thumbWritable.close();
+        // Write media files to media/
+        const mediaHandle = await fsHandle.getDirectoryHandle('media', { create: true });
+        for (const m of mediaItems) {
+          if (!m.blob) continue;
+          const ext = m.kind === 'clip' ? '.mp4' : '.jpg';
+          const fileHandle = await mediaHandle.getFileHandle(`${m.id}${ext}`, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(m.blob);
+          await writable.close();
+          
+          if (m.thumbBlob) {
+            const thumbHandle = await mediaHandle.getFileHandle(`${m.id}-thumb.jpg`, { create: true });
+            const thumbWritable = await thumbHandle.createWritable();
+            await thumbWritable.write(m.thumbBlob);
+            await thumbWritable.close();
+          }
         }
+        
+        toast.show('✅ Files written to your repo folder!');
+        await copyToClipboard(
+          'cd /path/to/nutlog2 && git add public/data/snapshot.json public/media/ && git commit -m "update snapshot" && git push'
+        );
+        toast.show('📋 Git commands copied to clipboard — run them in your terminal');
+        setShowPublishDialog(false);
+        setPublishDiff(null);
+        return;
+      } catch (err) {
+        console.error('FS write failed:', err);
+        toast.show('Failed to write to folder, falling back to download...');
       }
-      
-      toast.show('Snapshot published to folder');
-      setShowPublishDialog(false);
-      setPublishDiff(null);
-      return;
     }
     
-    // Fallback: download files
+    // FALLBACK: Download all files
     // 1. Download snapshot.json
     const snapshotBlob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const snapshotUrl = URL.createObjectURL(snapshotBlob);
@@ -491,7 +501,7 @@ export default function DashboardPage() {
     a.click();
     URL.revokeObjectURL(snapshotUrl);
     
-    // 2. Download media as zip (simplified - download each)
+    // 2. Download media files
     for (const m of mediaItems) {
       if (!m.blob) continue;
       const ext = m.kind === 'clip' ? '.mp4' : '.jpg';
@@ -512,9 +522,31 @@ export default function DashboardPage() {
       }
     }
     
-    toast.show('Snapshot downloaded — copy to repo manually');
+    // Copy git commands to clipboard
+    await copyToClipboard(
+      '# After files download, move them to your repo:\n' +
+      '# mv ~/Downloads/snapshot.json /path/to/nutlog2/public/data/snapshot.json\n' +
+      '# mv ~/Downloads/media/* /path/to/nutlog2/public/media/\n' +
+      'cd /path/to/nutlog2 && git add public/data/snapshot.json public/media/ && git commit -m "update snapshot" && git push'
+    );
+    
+    toast.show('📥 Files downloaded + 📋 Git commands copied to clipboard');
     setShowPublishDialog(false);
     setPublishDiff(null);
+  }
+
+  async function copyToClipboard(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
   }
 
   function getHeatmapData() {
@@ -1057,7 +1089,20 @@ export default function DashboardPage() {
 
         {publishDiff && (
           <Dialog open={showPublishDialog} onClose={() => { setShowPublishDialog(false); setPublishDiff(null); }} title="publish snapshot">
-            <div className="dialog-content" style={{maxWidth: 500}}>
+            <div className="dialog-content" style={{maxWidth: 560}}>
+              <div className="mb-4 p-3" style={{background: 'var(--color-surface-2)', borderRadius: 4, fontSize: 12, lineHeight: 1.6}}>
+                <p className="text-accent font-medium mb-2">⚠️ IMPORTANT: How this works</p>
+                <ol style={{paddingLeft: 20, color: 'var(--color-text-dim)'}}>
+                  <li>Click <strong>"publish now"</strong> → browser asks you to pick a folder</li>
+                  <li>Select your <strong>local nutlog2 repo folder</strong> (the one with package.json)</li>
+                  <li>Files are written to <code>public/data/snapshot.json</code> and <code>public/media/</code></li>
+                  <li>Git commands are copied to clipboard</li>
+                  <li>Open terminal in your repo folder and <strong>paste + enter</strong></li>
+                  <li>GitHub Actions builds → site updates in ~2 min</li>
+                </ol>
+                <p className="text-warn mt-2 text-xs">⚠ If browser blocks folder picker, files download instead + commands copied.</p>
+              </div>
+              
               <p className="text-text-dim text-sm mb-4">
                 this will write <strong>{publishDiff.sessionsAdded} sessions</strong>, 
                 <strong>{publishDiff.mediaAdded} media files</strong>, 
@@ -1077,7 +1122,7 @@ export default function DashboardPage() {
               )}
               <div className="dialog-footer">
                 <Button variant="secondary" onClick={() => { setShowPublishDialog(false); setPublishDiff(null); }}>cancel</Button>
-                <Button onClick={publishSnapshot}>publish now</Button>
+                <Button onClick={publishSnapshot}>publish now → pick repo folder</Button>
               </div>
             </div>
           </Dialog>
