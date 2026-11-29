@@ -1,179 +1,16 @@
 {
   "version": 3,
-  "generatedAt": 1795829465568,
+  "generatedAt": 1795921965499,
   "sessions": [
     {
-      "id": "session-1",
-      "startedAt": 1792578444415,
-      "endedAt": 1792578785415,
-      "durationS": 341,
-      "edgesHeld": 5,
-      "heldIt": true,
-      "intensity": 2,
-      "moodBefore": 5,
-      "moodAfter": 1,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-2",
-      "startedAt": 1792621519770,
-      "endedAt": 1792622782770,
-      "durationS": 1263,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 4,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-3",
-      "startedAt": 1792641886371,
-      "endedAt": 1792643276371,
-      "durationS": 1390,
+      "id": "session-40",
+      "startedAt": 1795737829598,
+      "endedAt": 1795739337598,
+      "durationS": 1508,
       "edgesHeld": 4,
-      "heldIt": true,
-      "intensity": 3,
-      "moodBefore": 2,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-4",
-      "startedAt": 1793884323411,
-      "endedAt": 1793884635411,
-      "durationS": 312,
-      "edgesHeld": 4,
-      "heldIt": false,
-      "intensity": 1,
-      "moodBefore": 2,
-      "moodAfter": 2,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-5",
-      "startedAt": 1792487136180,
-      "endedAt": 1792488554180,
-      "durationS": 1418,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 3,
-      "moodBefore": 3,
-      "moodAfter": 1,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-6",
-      "startedAt": 1791953635731,
-      "endedAt": 1791954728731,
-      "durationS": 1093,
-      "edgesHeld": 3,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 1,
-      "moodAfter": 3,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-7",
-      "startedAt": 1793588644226,
-      "endedAt": 1793589400226,
-      "durationS": 756,
-      "edgesHeld": 3,
       "heldIt": true,
       "intensity": 5,
-      "moodBefore": 4,
-      "moodAfter": 2,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-8",
-      "startedAt": 1794774721843,
-      "endedAt": 1794776247843,
-      "durationS": 1526,
-      "edgesHeld": 3,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 2,
-      "moodAfter": 2,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-9",
-      "startedAt": 1790786868861,
-      "endedAt": 1790788567861,
-      "durationS": 1699,
-      "edgesHeld": 4,
-      "heldIt": false,
-      "intensity": 1,
-      "moodBefore": 2,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-10",
-      "startedAt": 1794141568441,
-      "endedAt": 1794142134441,
-      "durationS": 566,
-      "edgesHeld": 3,
-      "heldIt": true,
-      "intensity": 4,
-      "moodBefore": 1,
+      "moodBefore": 5,
       "moodAfter": 5,
       "note": "",
       "mediaId": null,
@@ -181,278 +18,6 @@
         "tag-1",
         "tag-2",
         "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-11",
-      "startedAt": 1792430747858,
-      "endedAt": 1792431458858,
-      "durationS": 711,
-      "edgesHeld": 0,
-      "heldIt": false,
-      "intensity": 3,
-      "moodBefore": 2,
-      "moodAfter": 4,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-12",
-      "startedAt": 1791805982093,
-      "endedAt": 1791807090093,
-      "durationS": 1108,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 4,
-      "moodBefore": 1,
-      "moodAfter": 2,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-13",
-      "startedAt": 1795532877513,
-      "endedAt": 1795533021513,
-      "durationS": 144,
-      "edgesHeld": 3,
-      "heldIt": false,
-      "intensity": 5,
-      "moodBefore": 4,
-      "moodAfter": 1,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-14",
-      "startedAt": 1792578677700,
-      "endedAt": 1792579451700,
-      "durationS": 774,
-      "edgesHeld": 3,
-      "heldIt": true,
-      "intensity": 3,
-      "moodBefore": 2,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-15",
-      "startedAt": 1790654761706,
-      "endedAt": 1790655054706,
-      "durationS": 293,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 3,
-      "moodBefore": 5,
-      "moodAfter": 1,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-16",
-      "startedAt": 1793560620181,
-      "endedAt": 1793562508181,
-      "durationS": 1888,
-      "edgesHeld": 3,
-      "heldIt": false,
-      "intensity": 3,
-      "moodBefore": 1,
-      "moodAfter": 5,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-17",
-      "startedAt": 1795216111394,
-      "endedAt": 1795217988394,
-      "durationS": 1877,
-      "edgesHeld": 2,
-      "heldIt": false,
-      "intensity": 4,
-      "moodBefore": 2,
-      "moodAfter": 4,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-18",
-      "startedAt": 1795283335188,
-      "endedAt": 1795284131188,
-      "durationS": 796,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 5,
-      "moodBefore": 1,
-      "moodAfter": 5,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-19",
-      "startedAt": 1790898430685,
-      "endedAt": 1790898679685,
-      "durationS": 249,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 5,
-      "moodAfter": 2,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-20",
-      "startedAt": 1793208245226,
-      "endedAt": 1793209152226,
-      "durationS": 907,
-      "edgesHeld": 0,
-      "heldIt": false,
-      "intensity": 2,
-      "moodBefore": 1,
-      "moodAfter": 4,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-21",
-      "startedAt": 1792016104030,
-      "endedAt": 1792016856030,
-      "durationS": 752,
-      "edgesHeld": 0,
-      "heldIt": false,
-      "intensity": 5,
-      "moodBefore": 4,
-      "moodAfter": 3,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-22",
-      "startedAt": 1793152312335,
-      "endedAt": 1793152881335,
-      "durationS": 569,
-      "edgesHeld": 0,
-      "heldIt": true,
-      "intensity": 5,
-      "moodBefore": 4,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-23",
-      "startedAt": 1792768806593,
-      "endedAt": 1792769089593,
-      "durationS": 283,
-      "edgesHeld": 2,
-      "heldIt": true,
-      "intensity": 2,
-      "moodBefore": 4,
-      "moodAfter": 3,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-24",
-      "startedAt": 1793575461384,
-      "endedAt": 1793575649384,
-      "durationS": 188,
-      "edgesHeld": 0,
-      "heldIt": true,
-      "intensity": 2,
-      "moodBefore": 1,
-      "moodAfter": 1,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-25",
-      "startedAt": 1793468701415,
-      "endedAt": 1793469724415,
-      "durationS": 1023,
-      "edgesHeld": 3,
-      "heldIt": false,
-      "intensity": 4,
-      "moodBefore": 5,
-      "moodAfter": 4,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
       ],
       "source": "manual"
     },
@@ -470,44 +35,6 @@
       "mediaId": null,
       "tagIds": [
         "tag-1"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-27",
-      "startedAt": 1792796897461,
-      "endedAt": 1792798058461,
-      "durationS": 1161,
-      "edgesHeld": 0,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 1,
-      "moodAfter": 1,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-28",
-      "startedAt": 1792099163364,
-      "endedAt": 1792099637364,
-      "durationS": 474,
-      "edgesHeld": 4,
-      "heldIt": true,
-      "intensity": 2,
-      "moodBefore": 1,
-      "moodAfter": 5,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
       ],
       "source": "manual"
     },
@@ -550,16 +77,16 @@
       "source": "manual"
     },
     {
-      "id": "session-31",
-      "startedAt": 1794957495178,
-      "endedAt": 1794959177178,
-      "durationS": 1682,
-      "edgesHeld": 1,
+      "id": "session-13",
+      "startedAt": 1795532877513,
+      "endedAt": 1795533021513,
+      "durationS": 144,
+      "edgesHeld": 3,
       "heldIt": false,
       "intensity": 5,
       "moodBefore": 4,
-      "moodAfter": 3,
-      "note": "Good one.",
+      "moodAfter": 1,
+      "note": "",
       "mediaId": null,
       "tagIds": [
         "tag-1"
@@ -567,20 +94,54 @@
       "source": "manual"
     },
     {
-      "id": "session-32",
-      "startedAt": 1794435691535,
-      "endedAt": 1794436970535,
-      "durationS": 1279,
-      "edgesHeld": 5,
+      "id": "session-18",
+      "startedAt": 1795283335188,
+      "endedAt": 1795284131188,
+      "durationS": 796,
+      "edgesHeld": 2,
       "heldIt": true,
-      "intensity": 2,
-      "moodBefore": 2,
+      "intensity": 5,
+      "moodBefore": 1,
       "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-17",
+      "startedAt": 1795216111394,
+      "endedAt": 1795217988394,
+      "durationS": 1877,
+      "edgesHeld": 2,
+      "heldIt": false,
+      "intensity": 4,
+      "moodBefore": 2,
+      "moodAfter": 4,
       "note": "",
       "mediaId": null,
       "tagIds": [
         "tag-1",
         "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-37",
+      "startedAt": 1795129212370,
+      "endedAt": 1795130850370,
+      "durationS": 1638,
+      "edgesHeld": 5,
+      "heldIt": false,
+      "intensity": 5,
+      "moodBefore": 5,
+      "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
       ],
       "source": "manual"
     },
@@ -620,53 +181,16 @@
       "source": "manual"
     },
     {
-      "id": "session-35",
-      "startedAt": 1791879321158,
-      "endedAt": 1791879461158,
-      "durationS": 140,
+      "id": "session-31",
+      "startedAt": 1794957495178,
+      "endedAt": 1794959177178,
+      "durationS": 1682,
       "edgesHeld": 1,
-      "heldIt": true,
-      "intensity": 1,
-      "moodBefore": 3,
-      "moodAfter": 5,
-      "note": "",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-36",
-      "startedAt": 1793165100609,
-      "endedAt": 1793166329609,
-      "durationS": 1229,
-      "edgesHeld": 1,
-      "heldIt": true,
-      "intensity": 4,
-      "moodBefore": 2,
-      "moodAfter": 2,
-      "note": "Good one.",
-      "mediaId": null,
-      "tagIds": [
-        "tag-1",
-        "tag-2"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "session-37",
-      "startedAt": 1795129212370,
-      "endedAt": 1795130850370,
-      "durationS": 1638,
-      "edgesHeld": 5,
       "heldIt": false,
       "intensity": 5,
-      "moodBefore": 5,
-      "moodAfter": 5,
-      "note": "",
+      "moodBefore": 4,
+      "moodAfter": 3,
+      "note": "Good one.",
       "mediaId": null,
       "tagIds": [
         "tag-1"
@@ -674,21 +198,19 @@
       "source": "manual"
     },
     {
-      "id": "session-38",
-      "startedAt": 1793975568253,
-      "endedAt": 1793976996253,
-      "durationS": 1428,
+      "id": "session-8",
+      "startedAt": 1794774721843,
+      "endedAt": 1794776247843,
+      "durationS": 1526,
       "edgesHeld": 3,
       "heldIt": true,
-      "intensity": 5,
-      "moodBefore": 3,
+      "intensity": 1,
+      "moodBefore": 2,
       "moodAfter": 2,
       "note": "",
       "mediaId": null,
       "tagIds": [
-        "tag-1",
-        "tag-2",
-        "tag-3"
+        "tag-1"
       ],
       "source": "manual"
     },
@@ -712,11 +234,195 @@
       "source": "manual"
     },
     {
-      "id": "session-40",
-      "startedAt": 1795737829598,
-      "endedAt": 1795739337598,
-      "durationS": 1508,
+      "id": "session-32",
+      "startedAt": 1794435691535,
+      "endedAt": 1794436970535,
+      "durationS": 1279,
+      "edgesHeld": 5,
+      "heldIt": true,
+      "intensity": 2,
+      "moodBefore": 2,
+      "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-10",
+      "startedAt": 1794141568441,
+      "endedAt": 1794142134441,
+      "durationS": 566,
+      "edgesHeld": 3,
+      "heldIt": true,
+      "intensity": 4,
+      "moodBefore": 1,
+      "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-38",
+      "startedAt": 1793975568253,
+      "endedAt": 1793976996253,
+      "durationS": 1428,
+      "edgesHeld": 3,
+      "heldIt": true,
+      "intensity": 5,
+      "moodBefore": 3,
+      "moodAfter": 2,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-4",
+      "startedAt": 1793884323411,
+      "endedAt": 1793884635411,
+      "durationS": 312,
       "edgesHeld": 4,
+      "heldIt": false,
+      "intensity": 1,
+      "moodBefore": 2,
+      "moodAfter": 2,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-7",
+      "startedAt": 1793588644226,
+      "endedAt": 1793589400226,
+      "durationS": 756,
+      "edgesHeld": 3,
+      "heldIt": true,
+      "intensity": 5,
+      "moodBefore": 4,
+      "moodAfter": 2,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-24",
+      "startedAt": 1793575461384,
+      "endedAt": 1793575649384,
+      "durationS": 188,
+      "edgesHeld": 0,
+      "heldIt": true,
+      "intensity": 2,
+      "moodBefore": 1,
+      "moodAfter": 1,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-16",
+      "startedAt": 1793560620181,
+      "endedAt": 1793562508181,
+      "durationS": 1888,
+      "edgesHeld": 3,
+      "heldIt": false,
+      "intensity": 3,
+      "moodBefore": 1,
+      "moodAfter": 5,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-25",
+      "startedAt": 1793468701415,
+      "endedAt": 1793469724415,
+      "durationS": 1023,
+      "edgesHeld": 3,
+      "heldIt": false,
+      "intensity": 4,
+      "moodBefore": 5,
+      "moodAfter": 4,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-20",
+      "startedAt": 1793208245226,
+      "endedAt": 1793209152226,
+      "durationS": 907,
+      "edgesHeld": 0,
+      "heldIt": false,
+      "intensity": 2,
+      "moodBefore": 1,
+      "moodAfter": 4,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-36",
+      "startedAt": 1793165100609,
+      "endedAt": 1793166329609,
+      "durationS": 1229,
+      "edgesHeld": 1,
+      "heldIt": true,
+      "intensity": 4,
+      "moodBefore": 2,
+      "moodAfter": 2,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-22",
+      "startedAt": 1793152312335,
+      "endedAt": 1793152881335,
+      "durationS": 569,
+      "edgesHeld": 0,
       "heldIt": true,
       "intensity": 5,
       "moodBefore": 4,
@@ -729,22 +435,305 @@
         "tag-3"
       ],
       "source": "manual"
+    },
+    {
+      "id": "session-27",
+      "startedAt": 1792796897461,
+      "endedAt": 1792798058461,
+      "durationS": 1161,
+      "edgesHeld": 0,
+      "heldIt": true,
+      "intensity": 1,
+      "moodBefore": 1,
+      "moodAfter": 1,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-23",
+      "startedAt": 1792768806593,
+      "endedAt": 1792769089593,
+      "durationS": 283,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 2,
+      "moodBefore": 4,
+      "moodAfter": 3,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-3",
+      "startedAt": 1792641886371,
+      "endedAt": 1792643276371,
+      "durationS": 1390,
+      "edgesHeld": 4,
+      "heldIt": true,
+      "intensity": 3,
+      "moodBefore": 2,
+      "moodAfter": 3,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-2",
+      "startedAt": 1792621519770,
+      "endedAt": 1792622782770,
+      "durationS": 1263,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 1,
+      "moodBefore": 4,
+      "moodAfter": 3,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-14",
+      "startedAt": 1792578677700,
+      "endedAt": 1792579451700,
+      "durationS": 774,
+      "edgesHeld": 3,
+      "heldIt": true,
+      "intensity": 3,
+      "moodBefore": 2,
+      "moodAfter": 3,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-1",
+      "startedAt": 1792578444415,
+      "endedAt": 1792578785415,
+      "durationS": 341,
+      "edgesHeld": 5,
+      "heldIt": true,
+      "intensity": 2,
+      "moodBefore": 5,
+      "moodAfter": 1,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-5",
+      "startedAt": 1792487136180,
+      "endedAt": 1792488554180,
+      "durationS": 1418,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 3,
+      "moodBefore": 3,
+      "moodAfter": 1,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-11",
+      "startedAt": 1792430747858,
+      "endedAt": 1792431458858,
+      "durationS": 711,
+      "edgesHeld": 0,
+      "heldIt": false,
+      "intensity": 3,
+      "moodBefore": 2,
+      "moodAfter": 4,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-28",
+      "startedAt": 1792099163364,
+      "endedAt": 1792099637364,
+      "durationS": 474,
+      "edgesHeld": 4,
+      "heldIt": true,
+      "intensity": 2,
+      "moodBefore": 1,
+      "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-21",
+      "startedAt": 1792016104030,
+      "endedAt": 1792016856030,
+      "durationS": 752,
+      "edgesHeld": 0,
+      "heldIt": false,
+      "intensity": 5,
+      "moodBefore": 4,
+      "moodAfter": 3,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-6",
+      "startedAt": 1791953635731,
+      "endedAt": 1791954728731,
+      "durationS": 1093,
+      "edgesHeld": 3,
+      "heldIt": true,
+      "intensity": 1,
+      "moodBefore": 1,
+      "moodAfter": 3,
+      "note": "Good one.",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-35",
+      "startedAt": 1791879321158,
+      "endedAt": 1791879461158,
+      "durationS": 140,
+      "edgesHeld": 1,
+      "heldIt": true,
+      "intensity": 1,
+      "moodBefore": 3,
+      "moodAfter": 5,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-12",
+      "startedAt": 1791805982093,
+      "endedAt": 1791807090093,
+      "durationS": 1108,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 4,
+      "moodBefore": 1,
+      "moodAfter": 2,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-19",
+      "startedAt": 1790898430685,
+      "endedAt": 1790898679685,
+      "durationS": 249,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 1,
+      "moodBefore": 5,
+      "moodAfter": 2,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-9",
+      "startedAt": 1790786868861,
+      "endedAt": 1790788567861,
+      "durationS": 1699,
+      "edgesHeld": 4,
+      "heldIt": false,
+      "intensity": 1,
+      "moodBefore": 2,
+      "moodAfter": 3,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2"
+      ],
+      "source": "manual"
+    },
+    {
+      "id": "session-15",
+      "startedAt": 1790654761706,
+      "endedAt": 1790655054706,
+      "durationS": 293,
+      "edgesHeld": 2,
+      "heldIt": true,
+      "intensity": 3,
+      "moodBefore": 5,
+      "moodAfter": 1,
+      "note": "",
+      "mediaId": null,
+      "tagIds": [
+        "tag-1",
+        "tag-2",
+        "tag-3"
+      ],
+      "source": "manual"
     }
   ],
   "edges": [],
   "streaks": [],
-  "consumption": [
-    {
-      "id": "consumption-1",
-      "at": 1795656665568,
-      "site": "pornhub.com",
-      "studio": "amateur",
-      "category": "solo",
-      "minutes": 15,
-      "rating": 4,
-      "url": "https://pornhub.com/view_video.php?viewkey=abc123"
-    }
-  ],
+  "consumption": [],
   "journal": [],
   "tags": [
     {
@@ -798,11 +787,36 @@
   ],
   "media": [
     {
+      "id": "media-2",
+      "kind": "shot",
+      "hash": "def456ghi789",
+      "path": "/nutlog/media/media-2.jpg",
+      "thumbPath": "/nutlog/media/media-2-thumb.jpg",
+      "mime": "image/jpeg",
+      "bytes": 2500000,
+      "width": 2048,
+      "height": 1536,
+      "durationS": null,
+      "title": "after shower",
+      "notes": "",
+      "manualLoads": 7,
+      "favorite": false,
+      "externalUrl": "",
+      "addedAt": 1795397465568,
+      "updatedAt": 1795397465568,
+      "tagIds": [
+        "tag-3"
+      ],
+      "published": true,
+      "blob": null,
+      "thumbBlob": null
+    },
+    {
       "id": "media-1",
       "kind": "clip",
       "hash": "abc123def456",
-      "path": "/media/clip-1.mp4",
-      "thumbPath": "/media/clip-1-thumb.jpg",
+      "path": "/nutlog/media/media-1.mp4",
+      "thumbPath": "/nutlog/media/media-1-thumb.jpg",
       "mime": "video/mp4",
       "bytes": 45000000,
       "width": 1920,
@@ -819,40 +833,19 @@
         "tag-1",
         "tag-7"
       ],
-      "published": true
-    },
-    {
-      "id": "media-2",
-      "kind": "shot",
-      "hash": "def456ghi789",
-      "path": "/media/shot-1.jpg",
-      "thumbPath": "/media/shot-1-thumb.jpg",
-      "mime": "image/jpeg",
-      "bytes": 2500000,
-      "width": 2048,
-      "height": 1536,
-      "durationS": null,
-      "title": "after shower",
-      "notes": "",
-      "manualLoads": 7,
-      "favorite": false,
-      "externalUrl": "",
-      "addedAt": 1795397465568,
-      "updatedAt": 1795397465568,
-      "tagIds": [
-        "tag-3"
-      ],
-      "published": true
+      "published": true,
+      "blob": null,
+      "thumbBlob": null
     }
   ],
   "links": [
     {
       "id": "link-1",
       "at": 1795743065568,
-      "url": "https://pornhub.com/view_video.php?viewkey=abc123",
-      "site": "pornhub.com",
-      "title": "Amateur couple morning",
-      "note": "",
+      "url": "https://x.com/Petitsweettreat/status/1988735799110856930",
+      "site": "x.com",
+      "title": "monika thighjob",
+      "note": "ts is so peak",
       "sessionId": null,
       "mediaId": null,
       "tagIds": [
@@ -864,10 +857,10 @@
     {
       "id": "link-2",
       "at": 1795656665568,
-      "url": "https://xvideos.com/video456",
-      "site": "xvideos.com",
-      "title": "Solo edging session",
-      "note": "",
+      "url": "https://x.com/fliphrrr/status/2036913048619745746",
+      "site": "x.com",
+      "title": "kim pine",
+      "note": "sometimes clothed > nude",
       "sessionId": null,
       "mediaId": null,
       "tagIds": [
@@ -879,10 +872,10 @@
     {
       "id": "link-3",
       "at": 1795570265568,
-      "url": "https://xhamster.com/video789",
-      "site": "xhamster.com",
-      "title": "Quickie in the shower",
-      "note": "",
+      "url": "https://x.com/cherryfiedx/status/2126396714462413280",
+      "site": "x.com",
+      "title": "femboy w faps",
+      "note": "im actually gay omfg",
       "sessionId": null,
       "mediaId": null,
       "tagIds": [
@@ -894,10 +887,10 @@
     {
       "id": "link-4",
       "at": 1795483865568,
-      "url": "https://onlyfans.com/user/posts/123",
-      "site": "onlyfans.com",
-      "title": "Premium content",
-      "note": "",
+      "url": "https://x.com/Maretenho/status/2117425275982004596",
+      "site": "x.com",
+      "title": "teto titfuck",
+      "note": "yoooooo",
       "sessionId": null,
       "mediaId": null,
       "tagIds": [
