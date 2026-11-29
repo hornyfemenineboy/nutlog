@@ -65,6 +65,14 @@ export default function DashboardPage() {
   const [showLinkSheet, setShowLinkSheet] = useState(false);
   const [showImportDialog, setShowImportDialog] = useState(false);
   const [showExportDialog, setShowExportDialog] = useState(false);
+  const [showPublishDialog, setShowPublishDialog] = useState(false);
+  const [publishDiff, setPublishDiff] = useState<{
+    sessionsAdded: number;
+    mediaAdded: number;
+    linksAdded: number;
+    tagsAdded: number;
+    mediaFiles: Array<{id: string; title: string; kind: string; bytes: number}>;
+  } | null>(null);
   const [activeTab, setActiveTab] = useState<'sessions' | 'media' | 'links' | 'heatmap' | 'stats'>('sessions');
   
   const toast = useToast();
@@ -332,11 +340,181 @@ export default function DashboardPage() {
     const text = await file.text();
     try {
       const data = JSON.parse(text);
-      // TODO: implement import logic with repo.importLocalData
-      toast.show('Import not yet implemented');
+      if (!data.version || !data.sessions) {
+        toast.show('Invalid backup format');
+        return;
+      }
+      
+      // Import sessions
+      for (const s of data.sessions || []) {
+        await repo.addSession(s);
+      }
+      // Import tags
+      for (const t of data.tags || []) {
+        try { await repo.addTag(t); } catch {}
+      }
+      // Import media
+      for (const m of data.media || []) {
+        const media = { ...m, blob: null, thumbBlob: null, published: true };
+        await repo.addMedia(media as any);
+      }
+      // Import links
+      for (const l of data.links || []) {
+        await repo.addLink(l);
+      }
+      // Import streaks
+      for (const s of data.streaks || []) {
+        try { await repo.addStreak(s); } catch {}
+      }
+      // Import consumption
+      for (const c of data.consumption || []) {
+        await repo.addConsumption(c);
+      }
+      // Import journal
+      for (const j of data.journal || []) {
+        await repo.addJournal(j);
+      }
+      // Import moodLogs
+      for (const m of data.moodLogs || []) {
+        await repo.addMoodLog(m);
+      }
+      
+      toast.show('Backup imported successfully');
+      setShowImportDialog(false);
+      recalc();
     } catch {
       toast.show(LEXICON.errors.readFile);
     }
+  }
+
+  async function computePublishDiff() {
+    // Get snapshot data to compare
+    const basePath = window.location.pathname.replace(/\/[^\/]*$/, '') || '/';
+    let snapshot: any = { sessions: [], media: [], links: [], tags: [], streaks: [] };
+    try {
+      const res = await fetch(`${basePath}/data/snapshot.json`, { cache: 'no-store' });
+      if (res.ok) snapshot = await res.json();
+    } catch {}
+    
+    const snapSessions = new Set((snapshot.sessions || []).map((s: any) => s.id));
+    const snapMedia = new Set((snapshot.media || []).map((m: any) => m.id));
+    const snapLinks = new Set((snapshot.links || []).map((l: any) => l.id));
+    const snapTags = new Set((snapshot.tags || []).map((t: any) => t.id));
+    
+    const sessionsAdded = sessions.filter(s => !snapSessions.has(s.id)).length;
+    const mediaAdded = mediaItems.filter(m => !snapMedia.has(m.id) && m.blob).length;
+    const linksAdded = links.filter(l => !snapLinks.has(l.id)).length;
+    const tagsAdded = tags.filter(t => !snapTags.has(t.id)).length;
+    
+    const mediaFiles = mediaItems
+      .filter(m => !snapMedia.has(m.id) && m.blob)
+      .map(m => ({ id: m.id, title: m.title, kind: m.kind, bytes: m.bytes }));
+    
+    const diff = { sessionsAdded, mediaAdded, linksAdded, tagsAdded, mediaFiles };
+    setPublishDiff(diff);
+    setShowPublishDialog(true);
+  }
+
+  async function publishSnapshot() {
+    if (!publishDiff) return;
+    
+    // 1. Write snapshot.json via File System Access API or download
+    const data = {
+      version: 3,
+      generatedAt: Date.now(),
+      sessions,
+      edges: [],
+      streaks,
+      consumption: [],
+      journal: [],
+      tags,
+      media: mediaItems.map(m => ({ 
+        ...m, 
+        blob: null, 
+        thumbBlob: null, 
+        path: `/nutlog/media/${m.id}${m.kind === 'clip' ? '.mp4' : '.jpg'}`,
+        thumbPath: `/nutlog/media/${m.id}-thumb.jpg`,
+        published: true 
+      })),
+      links,
+      moodLogs: [],
+    };
+    
+    // 2. Try File System Access API first
+    let fsHandle: FileSystemDirectoryHandle | null = null;
+    try {
+      // @ts-ignore - File System Access API
+      fsHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+    } catch {
+      // User cancelled or API not available
+    }
+    
+    if (fsHandle) {
+      // Write snapshot.json
+      const dataHandle = await fsHandle.getFileHandle('data/snapshot.json', { create: true });
+      const writable = await dataHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+      
+      // Write media files
+      const mediaHandle = await fsHandle.getDirectoryHandle('media', { create: true });
+      for (const m of mediaItems) {
+        if (!m.blob) continue;
+        const ext = m.kind === 'clip' ? '.mp4' : '.jpg';
+        const fileHandle = await mediaHandle.getFileHandle(`${m.id}${ext}`, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(m.blob);
+        await writable.close();
+        
+        // Write thumbnail
+        if (m.thumbBlob) {
+          const thumbHandle = await mediaHandle.getFileHandle(`${m.id}-thumb.jpg`, { create: true });
+          const thumbWritable = await thumbHandle.createWritable();
+          await thumbWritable.write(m.thumbBlob);
+          await thumbWritable.close();
+        }
+      }
+      
+      toast.show('Snapshot published to folder');
+      setShowPublishDialog(false);
+      setPublishDiff(null);
+      return;
+    }
+    
+    // Fallback: download files
+    // 1. Download snapshot.json
+    const snapshotBlob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const snapshotUrl = URL.createObjectURL(snapshotBlob);
+    const a = document.createElement('a');
+    a.href = snapshotUrl;
+    a.download = 'snapshot.json';
+    a.click();
+    URL.revokeObjectURL(snapshotUrl);
+    
+    // 2. Download media as zip (simplified - download each)
+    for (const m of mediaItems) {
+      if (!m.blob) continue;
+      const ext = m.kind === 'clip' ? '.mp4' : '.jpg';
+      const url = URL.createObjectURL(m.blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `media/${m.id}${ext}`;
+      link.click();
+      URL.revokeObjectURL(url);
+      
+      if (m.thumbBlob) {
+        const thumbUrl = URL.createObjectURL(m.thumbBlob);
+        const thumbLink = document.createElement('a');
+        thumbLink.href = thumbUrl;
+        thumbLink.download = `media/${m.id}-thumb.jpg`;
+        thumbLink.click();
+        URL.revokeObjectURL(thumbUrl);
+      }
+    }
+    
+    toast.show('Snapshot downloaded — copy to repo manually');
+    setShowPublishDialog(false);
+    setPublishDiff(null);
   }
 
   function getHeatmapData() {
@@ -420,6 +598,7 @@ export default function DashboardPage() {
                 <Button variant="secondary" onClick={() => setShowLinkSheet(true)}>{LEXICON.links.addLink}</Button>
                 <Button variant="ghost" onClick={() => setShowExportDialog(true)}>export</Button>
                 <Button variant="ghost" onClick={() => setShowImportDialog(true)}>import</Button>
+                <Button variant="primary" onClick={computePublishDiff}>publish snapshot</Button>
               </div>
             </div>
 
@@ -875,6 +1054,35 @@ export default function DashboardPage() {
             </div>
           </div>
         </Dialog>
+
+        {publishDiff && (
+          <Dialog open={showPublishDialog} onClose={() => { setShowPublishDialog(false); setPublishDiff(null); }} title="publish snapshot">
+            <div className="dialog-content" style={{maxWidth: 500}}>
+              <p className="text-text-dim text-sm mb-4">
+                this will write <strong>{publishDiff.sessionsAdded} sessions</strong>, 
+                <strong>{publishDiff.mediaAdded} media files</strong>, 
+                <strong>{publishDiff.linksAdded} links</strong>, 
+                <strong>{publishDiff.tagsAdded} tags</strong> to the public snapshot.
+              </p>
+              {publishDiff.mediaFiles.length > 0 && (
+                <div className="mb-4" style={{maxHeight: 200, overflow: 'auto'}}>
+                  <p className="label mb-2">media files to copy:</p>
+                  {publishDiff.mediaFiles.map(f => (
+                    <div key={f.id} style={{display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid var(--color-line)', fontSize: 13}}>
+                      <span>{f.title} ({f.kind})</span>
+                      <span className="text-faint data-number">{formatBytes(f.bytes)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="dialog-footer">
+                <Button variant="secondary" onClick={() => { setShowPublishDialog(false); setPublishDiff(null); }}>cancel</Button>
+                <Button onClick={publishSnapshot}>publish now</Button>
+              </div>
+            </div>
+          </Dialog>
+        )}
+
       </div>
     </ToastProvider>
   );
