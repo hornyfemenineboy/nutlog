@@ -11,8 +11,9 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Chip } from '@/components/ui/chip';
 import { Dialog } from '@/components/ui/dialog';
-import { Sheet } from '@/components/ui/sheet';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { ToastProvider, useToast } from '@/components/ui/toast-provider';
+import type { Session, Media } from '@/lib/types';
 
 const INTENSITY_LABELS = ['', 'gentle', 'moderate', 'firm', 'intense', 'brutal'];
 const MOOD_LABELS = ['', 'flat', 'low', 'neutral', 'high', 'desperate'];
@@ -41,12 +42,21 @@ function formatDurationForInput(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+const OUTCOME_OPTIONS = [
+  { value: 'came', label: 'came' },
+  { value: 'held', label: 'held it' },
+];
+
+const EDGES_OPTIONS = [0,1,2,3,4,5,6,7,8,9,10].map(n => ({ value: String(n), label: String(n) }));
+const INTENSITY_OPTIONS = [1,2,3,4,5].map(n => ({ value: String(n), label: `${n} — ${INTENSITY_LABELS[n]}` }));
+const MOOD_OPTIONS = [1,2,3,4,5].map(n => ({ value: String(n), label: `${n} — ${MOOD_LABELS[n]}` }));
+
 export default function DashboardPage() {
   const [isReady, setIsReady] = useState(false);
-  const [sessions, setSessions] = useState<any[]>([]);
-  const [tags, setTags] = useState<any[]>([]);
-  const [mediaItems, setMediaItems] = useState<any[]>([]);
-  const [links, setLinks] = useState<any[]>([]);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [tags, setTags] = useState<Array<{id:string;slug:string;label:string;color:string}>>([]);
+  const [mediaItems, setMediaItems] = useState<Media[]>([]);
+  const [links, setLinks] = useState<Array<{id:string;at:number;url:string;site:string;title:string;note:string;sessionId:string|null;mediaId:string|null;tagIds:string[];dead:boolean}>>([]);
   const [streaks, setStreaks] = useState<any[]>([]);
   const [storageInfo, setStorageInfo] = useState<{ usage: number; quota: number; percent: number }>({ usage: 0, quota: 0, percent: 0 });
   
@@ -65,9 +75,9 @@ export default function DashboardPage() {
     durationS: 0,
     edgesHeld: 0,
     heldIt: false,
-    intensity: 3,
-    moodBefore: 3,
-    moodAfter: 3,
+    intensity: 3 as 1|2|3|4|5,
+    moodBefore: 3 as 1|2|3|4|5,
+    moodAfter: 3 as 1|2|3|4|5,
     note: '',
     tagIds: [] as string[],
     mediaId: '',
@@ -144,7 +154,7 @@ export default function DashboardPage() {
 
   async function saveLog() {
     const f = logForm.current;
-    const session = {
+    const session: Session = {
       id: generateId(),
       startedAt: new Date(f.startedAt).getTime(),
       endedAt: new Date(f.endedAt || Date.now()).getTime(),
@@ -169,7 +179,6 @@ export default function DashboardPage() {
     const f = mediaForm.current;
     if (!f.file && !f.externalUrl) return;
 
-    let blob = f.file;
     let thumbBlob: Blob | null = null;
     let width = 0, height = 0, durationS: number | null = null;
     let mime = f.file?.type || 'image/jpeg';
@@ -206,9 +215,11 @@ export default function DashboardPage() {
       }
     }
 
-    const media = {
+    const kind = f.file?.type.startsWith('video/') ? 'clip' : 'shot' as const;
+
+    const media: Media = {
       id: generateId(),
-      kind: f.file?.type.startsWith('video/') ? 'clip' : 'shot',
+      kind,
       hash: '',
       path: '',
       blob: f.file || null,
@@ -474,7 +485,7 @@ export default function DashboardPage() {
                             <td className="p-2">{INTENSITY_LABELS[s.intensity] || s.intensity}</td>
                             <td className="p-2">{MOOD_LABELS[s.moodBefore]} → {MOOD_LABELS[s.moodAfter]}</td>
                             <td className="p-2">
-                              {s.tagIds.slice(0, 3).map(tid => (
+                              {s.tagIds.slice(0, 3).map((tid: string) => (
                                 <Chip key={tid} className="mr-1" style={{fontSize: 10, padding: '2px 6px'}}>
                                   {tags.find(t => t.id === tid)?.label || tid}
                                 </Chip>
@@ -515,7 +526,7 @@ export default function DashboardPage() {
                           <p className="text-text truncate" style={{fontSize: 13, fontWeight: 500}}>{m.title}</p>
                           <p className="text-faint text-xs mt-1">{m.kind} • {m.manualLoads} {LEXICON.counters.loads}</p>
                           <div className="mt-auto flex gap-1" style={{marginTop: 8}}>
-                            {m.tagIds.slice(0, 2).map(tid => (
+                            {m.tagIds.slice(0, 2).map((tid: string) => (
                               <Chip key={tid} className="text-xs">{tags.find(t => t.id === tid)?.label || tid}</Chip>
                             ))}
                           </div>
@@ -590,8 +601,9 @@ export default function DashboardPage() {
                           height={9}
                           fill={colors[level]}
                           rx={1}
-                          title={`${count} sessions`}
-                        />
+                        >
+                          <title>{`${count} sessions`}</title>
+                        </rect>
                       );
                     })}
                   </svg>
@@ -672,26 +684,15 @@ export default function DashboardPage() {
                 </div>
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12}}>
                   <Input label="duration (mm:ss or seconds)" value={formatDurationForInput(logForm.current.durationS)} onChange={e => setField('durationS', parseDurationInput(e.target.value))} />
-                  <Select label="outcome" value={logForm.current.heldIt ? 'held' : 'came'} onChange={e => setField('heldIt', e.target.value === 'held')}>
-                    <option value="came">came</option>
-                    <option value="held">held it</option>
-                  </Select>
+                  <Select label="outcome" value={logForm.current.heldIt ? 'held' : 'came'} onChange={e => setField('heldIt', e.target.value === 'held')} options={OUTCOME_OPTIONS} />
                 </div>
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12}}>
-                  <Select label="edges held" value={logForm.current.edgesHeld} onChange={e => setField('edgesHeld', parseInt(e.target.value))}>
-                    {[0,1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n}>{n}</option>)}
-                  </Select>
-                  <Select label="intensity" value={logForm.current.intensity} onChange={e => setField('intensity', parseInt(e.target.value))}>
-                    {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} — {INTENSITY_LABELS[n]}</option>)}
-                  </Select>
+                  <Select label="edges held" value={logForm.current.edgesHeld} onChange={e => setField('edgesHeld', parseInt(e.target.value))} options={EDGES_OPTIONS} />
+                  <Select label="intensity" value={logForm.current.intensity} onChange={e => setField('intensity', parseInt(e.target.value) as 1|2|3|4|5)} options={INTENSITY_OPTIONS} />
                 </div>
                 <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12}}>
-                  <Select label="mood before" value={logForm.current.moodBefore} onChange={e => setField('moodBefore', parseInt(e.target.value))}>
-                    {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} — {MOOD_LABELS[n]}</option>)}
-                  </Select>
-                  <Select label="mood after" value={logForm.current.moodAfter} onChange={e => setField('moodAfter', parseInt(e.target.value))}>
-                    {[1,2,3,4,5].map(n => <option key={n} value={n}>{n} — {MOOD_LABELS[n]}</option>)}
-                  </Select>
+                  <Select label="mood before" value={logForm.current.moodBefore} onChange={e => setField('moodBefore', parseInt(e.target.value) as 1|2|3|4|5)} options={MOOD_OPTIONS} />
+                  <Select label="mood after" value={logForm.current.moodAfter} onChange={e => setField('moodAfter', parseInt(e.target.value) as 1|2|3|4|5)} options={MOOD_OPTIONS} />
                 </div>
                 <Textarea label="note" value={logForm.current.note} onChange={e => setField('note', e.target.value)} rows={2} />
                 <div>
@@ -720,10 +721,10 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <p className="label">media</p>
-                  <Select value={logForm.current.mediaId} onChange={e => setField('mediaId', e.target.value)}>
-                    <option value="">none</option>
-                    {mediaItems.map(m => <option key={m.id} value={m.id}>{m.title} ({m.kind})</option>)}
-                  </Select>
+                  <Select value={logForm.current.mediaId} onChange={e => setField('mediaId', e.target.value)} options={[
+                    { value: '', label: 'none' },
+                    ...mediaItems.map(m => ({ value: m.id, label: `${m.title} (${m.kind})` })),
+                  ]} />
                 </div>
               </div>
             </div>
@@ -830,14 +831,14 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 8}}>
-                <Select label="link to session" value={linkForm.current.sessionId} onChange={e => setLinkField('sessionId', e.target.value)}>
-                  <option value="">none</option>
-                  {sessions.slice(0, 20).map(s => <option key={s.id} value={s.id}>{formatDateTime(s.startedAt)} — {formatDuration(s.durationS)}</option>)}
-                </Select>
-                <Select label="link to media" value={linkForm.current.mediaId} onChange={e => setLinkField('mediaId', e.target.value)}>
-                  <option value="">none</option>
-                  {mediaItems.map(m => <option key={m.id} value={m.id}>{m.title} ({m.kind})</option>)}
-                </Select>
+                <Select label="link to session" value={linkForm.current.sessionId} onChange={e => setLinkField('sessionId', e.target.value)} options={[
+                  { value: '', label: 'none' },
+                  ...sessions.slice(0, 20).map(s => ({ value: s.id, label: `${formatDateTime(s.startedAt)} — ${formatDuration(s.durationS)}` })),
+                ]} />
+                <Select label="link to media" value={linkForm.current.mediaId} onChange={e => setLinkField('mediaId', e.target.value)} options={[
+                  { value: '', label: 'none' },
+                  ...mediaItems.map(m => ({ value: m.id, label: `${m.title} (${m.kind})` })),
+                ]} />
               </div>
             </div>
             <div className="dialog-footer">
